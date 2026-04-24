@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极客资源站 - 专业软件资源下载平台</title>
+    <style>
+        /* ==================== CSS 变量与全局样式 ==================== */
+        :root {
+            --primary: #4f6ef7;
+            --primary-dark: #3b54db;
+            --primary-light: #eef1ff;
+            --accent: #ff6b6b;
+            --bg: #f5f7fa;
+            --bg-white: #ffffff;
+            --text: #2c3e50;
+            --text-secondary: #64748b;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.06);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.12);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ==================== 顶部导航栏 ==================== */
+        .navbar {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(79, 110, 247, 0.3);
+        }
+        .logo-text span {
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: var(--font-sans);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(79, 110, 247, 0.35);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(79, 110, 247, 0.45);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+        }
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 30px;
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(255, 107, 107, 0.35);
+        }
+        .btn-accent:hover {
+            background: #e55a5a;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.45);
+        }
+
+        /* ==================== 主容器 ==================== */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 28px 24px 60px;
+        }
+
+        /* ==================== 搜索区域 ==================== */
+        .search-hero {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+            border-radius: var(--radius-xl);
+            padding: 48px 40px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        .search-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(79, 110, 247, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .search-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .search-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .search-hero h1 {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .search-hero p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 0;
+            background: #fff;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .search-box input {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            font-family: var(--font-sans);
+            color: var(--text);
+        }
+        .search-box input::placeholder {
+            color: var(--text-light);
+        }
+        .search-box button {
+            padding: 16px 28px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+            white-space: nowrap;
+        }
+        .search-box button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ==================== 统计条 ==================== */
+        .stats-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 140px;
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+        }
+        .stat-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .stat-icon.blue {
+            background: #eff6ff;
+            color: #3b82f6;
+        }
+        .stat-icon.green {
+            background: #f0fdf4;
+            color: #22c55e;
+        }
+        .stat-icon.orange {
+            background: #fff7ed;
+            color: #f97316;
+        }
+        .stat-icon.purple {
+            background: #faf5ff;
+            color: #a855f7;
+        }
+        .stat-info h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        .stat-info span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==================== 分类标签 ==================== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .icon-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 110, 247, 0.2);
+        }
+        .category-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .category-tag {
+            padding: 8px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            background: var(--bg-white);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .category-tag:hover,
+        .category-tag.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(79, 110, 247, 0.3);
+        }
+
+        /* ==================== 资源卡片网格 ==================== */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+        .resource-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .resource-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+            border-color: #dde4f0;
+        }
+        .card-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .badge-hot {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+        .badge-new {
+            background: #f0fdf4;
+            color: #22c55e;
+        }
+        .badge-featured {
+            background: #fffbeb;
+            color: #f59e0b;
+        }
+        .card-icon-wrap {
+            padding: 28px 20px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            font-weight: 700;
+            color: #fff;
+        }
+        .card-icon.c1 {
+            background: linear-gradient(135deg, #4f6ef7, #7c8cf8);
+        }
+        .card-icon.c2 {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+        }
+        .card-icon.c3 {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+        }
+        .card-icon.c4 {
+            background: linear-gradient(135deg, #a855f7, #c084fc);
+        }
+        .card-icon.c5 {
+            background: linear-gradient(135deg, #06b6d4, #22d3ee);
+        }
+        .card-icon.c6 {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+        }
+        .card-title-area {
+            flex: 1;
+            min-width: 0;
+        }
+        .card-title-area h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0 0 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: -0.2px;
+        }
+        .card-title-area .card-cat {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .card-body {
+            padding: 0 20px 16px;
+            flex: 1;
+        }
+        .card-body p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+        .card-meta {
+            display: flex;
+            gap: 14px;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            padding: 0 20px 12px;
+            flex-wrap: wrap;
+        }
+        .card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .card-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .card-size {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-family: var(--font-mono);
+        }
+        .card-footer .btn {
+            font-size: 0.82rem;
+            padding: 8px 18px;
+        }
+
+        /* ==================== 热门资源列表 ==================== */
+        .hot-list {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            margin-bottom: 36px;
+        }
+        .hot-list-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-light);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hot-list-header .fire {
+            font-size: 1.3rem;
+        }
+        .hot-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-light);
+            gap: 16px;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+        }
+        .hot-item:last-child {
+            border-bottom: none;
+        }
+        .hot-item:hover {
+            background: #f8fafc;
+        }
+        .hot-rank {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .hot-rank.r1 {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+        .hot-rank.r2 {
+            background: #fff7ed;
+            color: #f97316;
+        }
+        .hot-rank.r3 {
+            background: #fffbeb;
+            color: #f59e0b;
+        }
+        .hot-rank.rn {
+            background: #f1f5f9;
+            color: #94a3b8;
+        }
+        .hot-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .hot-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .hot-info .hot-meta {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .hot-dl {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* ==================== 页脚 ==================== */
+        .site-footer {
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 40px 24px 24px;
+            margin-top: 20px;
+        }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+        }
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .footer-col a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 0;
+            transition: var(--transition);
+        }
+        .footer-col a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 24px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* ==================== 模态框 ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            width: 90%;
+            max-width: 440px;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+        .modal h2 {
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        .modal p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .modal .btn {
+            margin: 4px;
+        }
+
+        /* ==================== Toast消息 ==================== */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            padding: 14px 22px;
+            border-radius: 30px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast.success {
+            background: #22c55e;
+        }
+        .toast.error {
+            background: #ef4444;
+        }
+        .toast.info {
+            background: #3b82f6;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ==================== 后台管理样式 ==================== */
+        .admin-container {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .admin-sidebar {
+            width: 220px;
+            flex-shrink: 0;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 16px 0;
+            border: 1px solid var(--border-light);
+            align-self: flex-start;
+            position: sticky;
+            top: 84px;
+        }
+        .admin-sidebar a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+        .admin-sidebar a:hover,
+        .admin-sidebar a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+        .admin-content {
+            flex: 1;
+            min-width: 300px;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            border: 1px solid var(--border-light);
+        }
+        .admin-content h2 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .admin-table th,
+        .admin-table td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .admin-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .admin-table tr:hover td {
+            background: #fafbfc;
+        }
+        .admin-form input,
+        .admin-form textarea,
+        .admin-form select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .admin-form input:focus,
+        .admin-form textarea:focus,
+        .admin-form select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.1);
+        }
+        .admin-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 768px) {
+            .navbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 12px 16px;
+                gap: 10px;
+            }
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            .search-hero {
+                padding: 28px 16px;
+            }
+            .search-hero h1 {
+                font-size: 1.4rem;
+            }
+            .search-box input {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+            .search-box button {
+                padding: 12px 18px;
+                font-size: 0.85rem;
+            }
+            .resource-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+            .admin-container {
+                flex-direction: column;
+            }
+            .admin-sidebar {
+                width: 100%;
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                padding: 8px;
+                border-radius: var(--radius);
+            }
+            .admin-sidebar a {
+                border-left: none;
+                border-radius: 20px;
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+            .stats-bar {
+                gap: 8px;
+            }
+            .stat-card {
+                padding: 14px 16px;
+                min-width: 120px;
+            }
+            .stat-info h3 {
+                font-size: 1.2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            .card-footer {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .modal {
+                padding: 20px;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <?php
+    // ==================== 数据库配置 ====================
+    $db_host = 'localhost';
+    $db_user = 'root';
+    $db_pass = '';
+    $db_name = 'resource_download_site';
+
+    // 创建数据库连接
+    $conn = mysqli_connect($db_host, $db_user, $db_pass);
+    if (!$conn) {
+        die('<div style="text-align:center;padding:40px;color:#ef4444;">数据库连接失败: ' . mysqli_connect_error() . '</div>');
+    }
+
+    // 创建数据库（如果不存在）
+    mysqli_query($conn, "CREATE DATABASE IF NOT EXISTS `$db_name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    mysqli_select_db($conn, $db_name);
+
+    // 创建表结构
+    $tables_sql = [
+        "CREATE TABLE IF NOT EXISTS `categories` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `name` VARCHAR(100) NOT NULL,
+            `slug` VARCHAR(100) NOT NULL UNIQUE,
+            `icon` VARCHAR(10) DEFAULT '📦',
+            `color_class` VARCHAR(30) DEFAULT 'c1',
+            `sort_order` INT DEFAULT 0,
+            `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+        
+        "CREATE TABLE IF NOT EXISTS `resources` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `title` VARCHAR(255) NOT NULL,
+            `slug` VARCHAR(255) NOT NULL UNIQUE,
+            `description` TEXT,
+            `category_id` INT,
+            `file_size` VARCHAR(50) DEFAULT '未知',
+            `file_url` VARCHAR(500) NOT NULL DEFAULT '#',
+            `download_count` INT DEFAULT 0,
+            `version` VARCHAR(50) DEFAULT '1.0',
+            `is_featured` TINYINT(1) DEFAULT 0,
+            `is_hot` TINYINT(1) DEFAULT 0,
+            `is_new` TINYINT(1) DEFAULT 0,
+            `status` TINYINT(1) DEFAULT 1,
+            `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON DELETE SET NULL
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+        
+        "CREATE TABLE IF NOT EXISTS `downloads` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `resource_id` INT,
+            `ip_address` VARCHAR(45),
+            `user_agent` TEXT,
+            `downloaded_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (`resource_id`) REFERENCES `resources`(`id`) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+        
+        "CREATE TABLE IF NOT EXISTS `settings` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `setting_key` VARCHAR(100) UNIQUE NOT NULL,
+            `setting_value` TEXT
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+    ];
+
+    foreach ($tables_sql as $sql) {
+        mysqli_query($conn, $sql);
+    }
+
+    // 初始化默认数据
+    $cat_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM categories"))['cnt'];
+    if ($cat_count == 0) {
+        $default_cats = [
+            "('系统工具', 'system-tools', '🛠️', 'c1', 1)",
+            "('图形图像', 'graphics', '🎨', 'c2', 2)",
+            "('办公软件', 'office', '📊', 'c3', 3)",
+            "('编程开发', 'development', '💻', 'c4', 4)",
+            "('网络工具', 'network', '🌐', 'c5', 5)",
+            "('影音媒体', 'media', '🎬', 'c6', 6)",
+            "('安全防护', 'security', '🛡️', 'c1', 7)",
+            "('游戏娱乐', 'games', '🎮', 'c3', 8)"
+        ];
+        mysqli_query($conn, "INSERT INTO categories (name, slug, icon, color_class, sort_order) VALUES " . implode(',', $default_cats));
+    }
+
+    $res_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM resources"))['cnt'];
+    if ($res_count == 0) {
+        $default_resources = [
+            "('Visual Studio Code', 'vscode', '微软出品的免费开源代码编辑器，支持多种编程语言，拥有丰富的插件生态系统。', 4, '89.5 MB', '#', 15680, '1.85.0', 1, 1, 0, 1)",
+            "('Adobe Photoshop', 'photoshop', '专业的图像编辑和设计软件，业界标准的图像处理工具。', 2, '2.1 GB', '#', 32500, '2024.2', 1, 1, 1, 1)",
+            "('谷歌浏览器 Chrome', 'chrome', '快速、安全、功能丰富的网页浏览器，全球最受欢迎的浏览器之一。', 5, '95.2 MB', '#', 89000, '122.0', 1, 1, 0, 1)",
+            "('WPS Office', 'wps-office', '国产优秀办公套件，兼容Word/Excel/PPT，免费好用。', 3, '185 MB', '#', 42000, '2024.1', 1, 1, 0, 1)",
+            "('CCleaner', 'ccleaner', '系统垃圾清理优化工具，让电脑运行更流畅。', 1, '35.8 MB', '#', 28000, '6.20', 0, 1, 0, 1)",
+            "('7-Zip', '7zip', '开源免费的文件压缩解压工具，支持多种压缩格式。', 1, '1.5 MB', '#', 65000, '23.01', 0, 0, 0, 1)",
+            "('VLC Media Player', 'vlc', '全能影音播放器，支持几乎所有音视频格式。', 6, '42 MB', '#', 38000, '3.0.20', 0, 1, 0, 1)",
+            "('Notepad++', 'notepad-plus-plus', '轻量级代码编辑器，支持多种编程语言语法高亮。', 4, '4.2 MB', '#', 22000, '8.6', 0, 0, 0, 1)",
+            "('360安全卫士', '360-security', '国内知名安全防护软件，集杀毒、优化、清理于一体。', 7, '78 MB', '#', 95000, '14.0', 0, 1, 0, 1)",
+            "('Steam', 'steam', '全球最大的PC游戏平台，海量正版游戏等你来玩。', 8, '180 MB', '#', 72000, '2024.3', 0, 1, 1, 1)",
+            "('Postman', 'postman', 'API开发和测试工具，开发者必备的接口调试利器。', 4, '128 MB', '#', 18500, '10.22', 0, 0, 0, 1)",
+            "('OBS Studio', 'obs-studio', '开源免费的直播和录屏软件，功能强大。', 6, '95 MB', '#', 15600, '30.0', 0, 0, 0, 1)"
+        ];
+        mysqli_query($conn, "INSERT INTO resources (title, slug, description, category_id, file_size, file_url, download_count, version, is_featured, is_hot, is_new, status) VALUES " . implode(',', $default_resources));
+    }
+
+    // ==================== 路由处理 ====================
+    $page = isset($_GET['page']) ? $_GET['page'] : 'home';
+    $action = isset($_GET['action']) ? $_GET['action'] : '';
+    $slug = isset($_GET['slug']) ? $_GET['slug'] : '';
+    $cat_slug = isset($_GET['cat']) ? $_GET['cat'] : '';
+    $search_query = isset($_GET['q']) ? trim($_GET['q']) : '';
+    $resource_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+
+    // 处理下载
+    if ($page === 'download' && $resource_id > 0) {
+        $res = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM resources WHERE id = $resource_id AND status = 1"));
+        if ($res) {
+            mysqli_query($conn, "UPDATE resources SET download_count = download_count + 1 WHERE id = $resource_id");
+            $ip = $_SERVER['REMOTE_ADDR'];
+            $ua = mysqli_real_escape_string($conn, $_SERVER['HTTP_USER_AGENT'] ?? '');
+            mysqli_query($conn, "INSERT INTO downloads (resource_id, ip_address, user_agent) VALUES ($resource_id, '$ip', '$ua')");
+            // 如果有真实下载链接就跳转，否则模拟
+            if ($res['file_url'] && $res['file_url'] != '#') {
+                header('Location: ' . $res['file_url']);
+                exit;
+            }
+            $download_message = "✅ 开始下载：<strong>{$res['title']}</strong>（模拟下载成功）";
+        }
+    }
+
+    // 获取统计数据
+    $total_resources = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM resources WHERE status=1"))['cnt'];
+    $total_downloads = mysqli_fetch_assoc(mysqli_query($conn, "SELECT SUM(download_count) as total FROM resources"))['total'] ?? 0;
+    $total_categories = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM categories"))['cnt'];
+    $today_downloads = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM downloads WHERE DATE(downloaded_at)=CURDATE()"))['cnt'];
+
+    // 获取分类列表
+    $categories = mysqli_query($conn, "SELECT * FROM categories ORDER BY sort_order ASC");
+
+    // 根据页面获取资源
+    $resources_query = "SELECT r.*, c.name as category_name, c.slug as category_slug, c.color_class as cat_color 
+                        FROM resources r LEFT JOIN categories c ON r.category_id = c.id WHERE r.status = 1";
+    if ($cat_slug) {
+        $cat_slug_esc = mysqli_real_escape_string($conn, $cat_slug);
+        $resources_query .= " AND c.slug = '$cat_slug_esc'";
+    }
+    if ($search_query) {
+        $search_esc = mysqli_real_escape_string($conn, $search_query);
+        $resources_query .= " AND (r.title LIKE '%$search_esc%' OR r.description LIKE '%$search_esc%')";
+    }
+    if ($page === 'featured') {
+        $resources_query .= " AND r.is_featured = 1";
+    }
+    $resources_query .= " ORDER BY r.download_count DESC LIMIT 50";
+    $resources = mysqli_query($conn, $resources_query);
+
+    // 热门资源
+    $hot_resources = mysqli_query($conn, "SELECT r.*, c.name as category_name FROM resources r LEFT JOIN categories c ON r.category_id=c.id WHERE r.status=1 ORDER BY r.download_count DESC LIMIT 10");
+
+    // 资源详情
+    $detail_resource = null;
+    if ($page === 'detail' && $resource_id > 0) {
+        $detail_resource = mysqli_fetch_assoc(mysqli_query($conn, "SELECT r.*, c.name as category_name, c.slug as category_slug FROM resources r LEFT JOIN categories c ON r.category_id=c.id WHERE r.id=$resource_id AND r.status=1"));
+    }
+    if ($page === 'detail' && $slug) {
+        $slug_esc = mysqli_real_escape_string($conn, $slug);
+        $detail_resource = mysqli_fetch_assoc(mysqli_query($conn, "SELECT r.*, c.name as category_name, c.slug as category_slug FROM resources r LEFT JOIN categories c ON r.category_id=c.id WHERE r.slug='$slug_esc' AND r.status=1"));
+    }
+
+    // 简单管理员检查（生产环境请使用正式的用户系统）
+    $is_admin = isset($_GET['admin']) && $_GET['admin'] === '1';
+    $admin_action = isset($_POST['admin_action']) ? $_POST['admin_action'] : '';
+
+    // 管理员操作
+    if ($is_admin && $admin_action === 'add_resource') {
+        $title = mysqli_real_escape_string($conn, $_POST['title']);
+        $slug_add = mysqli_real_escape_string($conn, $_POST['slug'] ?: strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $title)));
+        $desc = mysqli_real_escape_string($conn, $_POST['description']);
+        $cat_id = intval($_POST['category_id']);
+        $file_size = mysqli_real_escape_string($conn, $_POST['file_size']);
+        $file_url = mysqli_real_escape_string($conn, $_POST['file_url']);
+        $version = mysqli_real_escape_string($conn, $_POST['version']);
+        $is_featured = isset($_POST['is_featured']) ? 1 : 0;
+        $is_hot = isset($_POST['is_hot']) ? 1 : 0;
+        $is_new = isset($_POST['is_new']) ? 1 : 0;
+        mysqli_query($conn, "INSERT INTO resources (title, slug, description, category_id, file_size, file_url, version, is_featured, is_hot, is_new) VALUES ('$title', '$slug_add', '$desc', $cat_id, '$file_size', '$file_url', '$version', $is_featured, $is_hot, $is_new)");
+        $admin_msg = "✅ 资源添加成功！";
+    }
+    if ($is_admin && $admin_action === 'delete_resource') {
+        $del_id = intval($_POST['del_id']);
+        mysqli_query($conn, "DELETE FROM resources WHERE id=$del_id");
+        $admin_msg = "🗑️ 资源已删除。";
+    }
+    if ($is_admin && $admin_action === 'add_category') {
+        $cat_name = mysqli_real_escape_string($conn, $_POST['cat_name']);
+        $cat_slug_add = mysqli_real_escape_string($conn, $_POST['cat_slug'] ?: strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $cat_name)));
+        $cat_icon = mysqli_real_escape_string($conn, $_POST['cat_icon'] ?? '📦');
+        $cat_color = mysqli_real_escape_string($conn, $_POST['cat_color'] ?? 'c1');
+        mysqli_query($conn, "INSERT INTO categories (name, slug, icon, color_class) VALUES ('$cat_name', '$cat_slug_add', '$cat_icon', '$cat_color')");
+        $admin_msg = "✅ 分类添加成功！";
+    }
+
+    $all_resources_admin = $is_admin ? mysqli_query($conn, "SELECT r.*, c.name as cat_name FROM resources r LEFT JOIN categories c ON r.category_id=c.id ORDER BY r.id DESC") : null;
+    $all_cats_admin = $is_admin ? mysqli_query($conn, "SELECT * FROM categories ORDER BY sort_order") : null;
+    ?>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="?page=home" class="logo">
+                <div class="logo-icon">📥</div>
+                <div class="logo-text">极客<span>资源站</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="?page=home" class="<?= $page=='home'?'active':'' ?>">🏠 首页</a></li>
+                <li><a href="?page=featured" class="<?= $page=='featured'?'active':'' ?>">⭐ 精选推荐</a></li>
+                <?php
+                $cats_nav = mysqli_query($conn, "SELECT * FROM categories ORDER BY sort_order LIMIT 5");
+                while ($cn = mysqli_fetch_assoc($cats_nav)): ?>
+                <li><a href="?page=category&cat=<?= $cn['slug'] ?>" class="<?= ($cat_slug==$cn['slug'])?'active':'' ?>"><?= $cn['icon'] ?> <?= $cn['name'] ?></a></li>
+                <?php endwhile; ?>
+            </ul>
+            <div class="nav-actions">
+                <a href="?admin=1" class="btn btn-outline btn-sm" title="管理后台">⚙️ 管理</a>
+            </div>
+        </div>
+    </nav>
+
+    <?php if (isset($download_message)): ?>
+    <div class="toast success" id="toastMsg"><?= $download_message ?></div>
+    <script>setTimeout(()=>{var t=document.getElementById('toastMsg');if(t)t.style.display='none';},3000);</script>
+    <?php endif; ?>
+
+    <?php if ($is_admin): ?>
+    <!-- ==================== 管理后台 ==================== -->
+    <div class="main-container">
+        <div class="admin-container">
+            <div class="admin-sidebar">
+                <a href="?admin=1&admin_tab=resources" class="<?= (!isset($_GET['admin_tab'])||$_GET['admin_tab']=='resources')?'active':'' ?>">📦 资源管理</a>
+                <a href="?admin=1&admin_tab=categories" class="<?= (isset($_GET['admin_tab'])&&$_GET['admin_tab']=='categories')?'active':'' ?>">📂 分类管理</a>
+                <a href="?admin=1&admin_tab=add" class="<?= (isset($_GET['admin_tab'])&&$_GET['admin_tab']=='add')?'active':'' ?>">➕ 添加资源</a>
+                <a href="?page=home" style="color:#ef4444;">🚪 退出管理</a>
+            </div>
+            <div class="admin-content">
+                <?php if (isset($admin_msg)): ?>
+                    <div class="toast success" id="adminToast"><?= $admin_msg ?></div>
+                    <script>setTimeout(()=>{var t=document.getElementById('adminToast');if(t)t.style.display='none';},3000);</script>
+                <?php endif; ?>
+
+                <?php $admin_tab = isset($_GET['admin_tab']) ? $_GET['admin_tab'] : 'resources'; ?>
+
+                <?php if ($admin_tab === 'resources'): ?>
+                    <h2>📦 资源列表</h2>
+                    <table class="admin-table">
+                        <thead><tr><th>ID</th><th>标题</th><th>分类</th><th>下载量</th><th>版本</th><th>操作</th></tr></thead>
+                        <tbody>
+                            <?php while($ar = mysqli_fetch_assoc($all_resources_admin)): ?>
+                            <tr>
+                                <td><?= $ar['id'] ?></td>
+                                <td><strong><?= htmlspecialchars($ar['title']) ?></strong></td>
+                                <td><?= $ar['cat_name'] ?? '-' ?></td>
+                                <td><?= number_format($ar['download_count']) ?></td>
+                                <td><?= $ar['version'] ?></td>
+                                <td>
+                                    <form method="post" style="display:inline" onsubmit="return confirm('确定删除？')">
+                                        <input type="hidden" name="admin_action" value="delete_resource">
+                                        <input type="hidden" name="del_id" value="<?= $ar['id'] ?>">
+                                        <button type="submit" class="btn btn-sm" style="background:#fef2f2;color:#ef4444;border:none;">🗑️ 删除</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <?php endwhile; ?>
+                        </tbody>
+                    </table>
+                <?php elseif ($admin_tab === 'categories'): ?>
+                    <h2>📂 分类管理</h2>
+                    <table class="admin-table">
+                        <thead><tr><th>ID</th><th>图标</th><th>名称</th><th>Slug</th><th>排序</th></tr></thead>
+                        <tbody>
+                            <?php while($ac = mysqli_fetch_assoc($all_cats_admin)): ?>
+                            <tr><td><?= $ac['id'] ?></td><td><?= $ac['icon'] ?></td><td><?= $ac['name'] ?></td><td><?= $ac['slug'] ?></td><td><?= $ac['sort_order'] ?></td></tr>
+                            <?php endwhile; ?>
+                        </tbody>
+                    </table>
+                    <h3 style="margin-top:20px;">➕ 添加新分类</h3>
+                    <form method="post" class="admin-form">
+                        <input type="hidden" name="admin_action" value="add_category">
+                        <input type="text" name="cat_name" placeholder="分类名称" required>
+                        <input type="text" name="cat_slug" placeholder="Slug (留空自动生成)">
+                        <input type="text" name="cat_icon" placeholder="图标emoji" value="📦">
+                        <select name="cat_color">
+                            <option value="c1">蓝色</option><option value="c2">绿色</option><option value="c3">橙色</option>
+                            <option value="c4">紫色</option><option value="c5">青色</option><option value="c6">粉色</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">添加分类</button>
+                    </form>
+                <?php elseif ($admin_tab === 'add'): ?>
+                    <h2>➕ 添加新资源</h2>
+                    <form method="post" class="admin-form">
+                        <input type="hidden" name="admin_action" value="add_resource">
+                        <input type="text" name="title" placeholder="资源标题 *" required>
+                        <input type="text" name="slug" placeholder="Slug (留空自动生成)">
+                        <textarea name="description" placeholder="资源描述"></textarea>
+                        <select name="category_id" required>
+                            <option value="">选择分类 *</option>
+                            <?php 
+                            $cats_form = mysqli_query($conn, "SELECT * FROM categories ORDER BY sort_order");
+                            while($cf = mysqli_fetch_assoc($cats_form)): ?>
+                            <option value="<?= $cf['id'] ?>"><?= $cf['icon'] ?> <?= $cf['name'] ?></option>
+                            <?php endwhile; ?>
+                        </select>
+                        <input type="text" name="file_size" placeholder="文件大小 (如: 85 MB)">
+                        <input type="text" name="file_url" placeholder="下载链接 (留空为模拟下载)">
+                        <input type="text" name="version" placeholder="版本号" value="1.0">
+                        <label style="display:flex;gap:16px;margin-bottom:12px;">
+                            <span><input type="checkbox" name="is_featured"> 精选推荐</span>
+                            <span><input type="checkbox" name="is_hot"> 热门</span>
+                            <span><input type="checkbox" name="is_new" checked> 新入库</span>
+                        </label>
+                        <button type="submit" class="btn btn-primary btn-lg">✅ 发布资源</button>
+                    </form>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+    <?php elseif ($page === 'detail' && $detail_resource): ?>
+    <!-- ==================== 资源详情页 ==================== -->
+    <div class="main-container">
+        <div style="background:#fff;border-radius:var(--radius-lg);padding:36px;box-shadow:var(--shadow);border:1px solid var(--border-light);">
+            <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
+                <div class="card-icon c<?= rand(1,6) ?>" style="width:80px;height:80px;font-size:2.5rem;">📦</div>
+                <div style="flex:1;min-width:250px;">
+                    <h1 style="font-size:1.6rem;margin-bottom:4px;"><?= htmlspecialchars($detail_resource['title']) ?></h1>
+                    <p style="color:var(--text-light);margin-bottom:12px;">🏷️ <?= htmlspecialchars($detail_resource['category_name']) ?> &nbsp;|&nbsp; 📦 版本 <?= htmlspecialchars($detail_resource['version']) ?> &nbsp;|&nbsp; 💾 <?= htmlspecialchars($detail_resource['file_size']) ?></p>
+                    <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:20px;"><?= nl2br(htmlspecialchars($detail_resource['description'])) ?></p>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                        <a href="?page=download&id=<?= $detail_resource['id'] ?>" class="btn btn-accent btn-lg">⬇️ 立即下载</a>
+                        <span style="color:var(--text-light);font-size:0.9rem;">📊 已下载 <strong><?= number_format($detail_resource['download_count']) ?></strong> 次</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:24px;text-align:center;">
+            <a href="?page=home" class="btn btn-outline">← 返回首页</a>
+        </div>
+    </div>
+    <?php else: ?>
+    <!-- ==================== 主页 / 分类页 / 搜索页 ==================== -->
+    <div class="main-container">
+        <!-- 搜索区域 -->
+        <div class="search-hero">
+            <div class="search-hero-content">
+                <h1>🔍 发现优质资源，一键高速下载</h1>
+                <p>海量软件、工具、素材，安全可靠，应有尽有</p>
+                <form class="search-box" method="get" action="">
+                    <input type="hidden" name="page" value="search">
+                    <input type="text" name="q" placeholder="搜索你想要的资源..." value="<?= htmlspecialchars($search_query) ?>">
+                    <button type="submit">🔍 搜索</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 统计条 -->
+        <div class="stats-bar">
+            <div class="stat-card"><div class="stat-icon blue">📦</div><div class="stat-info"><h3><?= number_format($total_resources) ?></h3><span>资源总数</span></div></div>
+            <div class="stat-card"><div class="stat-icon green">⬇️</div><div class="stat-info"><h3><?= number_format($total_downloads) ?></h3><span>累计下载</span></div></div>
+            <div class="stat-card"><div class="stat-icon orange">📂</div><div class="stat-info"><h3><?= $total_categories ?></h3><span>资源分类</span></div></div>
+            <div class="stat-card"><div class="stat-icon purple">📅</div><div class="stat-info"><h3><?= number_format($today_downloads) ?></h3><span>今日下载</span></div></div>
+        </div>
+
+        <!-- 分类标签 -->
+        <div class="section-header">
+            <div class="section-title"><span class="icon-dot"></span><?= $cat_slug ? '分类浏览' : ($search_query ? '搜索结果' : '全部资源') ?></div>
+            <div class="category-tags">
+                <a href="?page=home" class="category-tag <?= !$cat_slug&&!$search_query?'active':'' ?>">全部</a>
+                <?php 
+                mysqli_data_seek($categories, 0);
+                while($cat = mysqli_fetch_assoc($categories)): ?>
+                <a href="?page=category&cat=<?= $cat['slug'] ?>" class="category-tag <?= $cat_slug==$cat['slug']?'active':'' ?>"><?= $cat['icon'] ?> <?= $cat['name'] ?></a>
+                <?php endwhile; ?>
+            </div>
+        </div>
+
+        <?php if ($search_query): ?>
+            <p style="margin-bottom:20px;color:var(--text-secondary);">🔍 搜索 "<strong><?= htmlspecialchars($search_query) ?></strong>" 的结果：</p>
+        <?php endif; ?>
+
+        <!-- 资源网格 -->
+        <div class="resource-grid">
+            <?php 
+            $has_results = false;
+            while($res = mysqli_fetch_assoc($resources)): $has_results = true; 
+                $badge_class = '';
+                $badge_text = '';
+                if ($res['is_new']) { $badge_class = 'badge-new'; $badge_text = 'NEW'; }
+                elseif ($res['is_hot']) { $badge_class = 'badge-hot'; $badge_text = 'HOT'; }
+                if ($res['is_featured']) { $badge_class = 'badge-featured'; $badge_text = '精选'; }
+                $cc = $res['cat_color'] ?? 'c' . rand(1,6);
+            ?>
+            <div class="resource-card">
+                <?php if ($badge_text): ?><span class="card-badge <?= $badge_class ?>"><?= $badge_text ?></span><?php endif; ?>
+                <div class="card-icon-wrap">
+                    <div class="card-icon <?= $cc ?>">📦</div>
+                    <div class="card-title-area">
+                        <h3 title="<?= htmlspecialchars($res['title']) ?>"><?= htmlspecialchars($res['title']) ?></h3>
+                        <span class="card-cat">🏷️ <?= htmlspecialchars($res['category_name'] ?? '未分类') ?></span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p><?= htmlspecialchars($res['description']) ?></p>
+                </div>
+                <div class="card-meta">
+                    <span>📦 v<?= htmlspecialchars($res['version']) ?></span>
+                    <span>⬇️ <?= number_format($res['download_count']) ?></span>
+                </div>
+                <div class="card-footer">
+                    <span class="card-size">💾 <?= htmlspecialchars($res['file_size']) ?></span>
+                    <a href="?page=detail&id=<?= $res['id'] ?>&slug=<?= $res['slug'] ?>" class="btn btn-primary btn-sm">查看详情</a>
+                </div>
+            </div>
+            <?php endwhile; ?>
+            <?php if (!$has_results): ?>
+                <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-light);">
+                    <p style="font-size:3rem;">📭</p>
+                    <p style="font-size:1.1rem;">暂无资源，请尝试其他搜索条件。</p>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <!-- 热门排行 -->
+        <?php if (!$search_query && !$cat_slug && $page === 'home'): ?>
+        <div class="hot-list">
+            <div class="hot-list-header"><span class="fire">🔥</span> 热门下载排行</div>
+            <?php 
+            $rank = 1;
+            mysqli_data_seek($hot_resources, 0);
+            while($hr = mysqli_fetch_assoc($hot_resources)): 
+                $rc = $rank <= 3 ? "r$rank" : 'rn';
+            ?>
+            <a href="?page=detail&id=<?= $hr['id'] ?>&slug=<?= $hr['slug'] ?>" class="hot-item">
+                <div class="hot-rank <?= $rc ?>"><?= $rank ?></div>
+                <div class="hot-info">
+                    <h4><?= htmlspecialchars($hr['title']) ?></h4>
+                    <span class="hot-meta">🏷️ <?= htmlspecialchars($hr['category_name'] ?? '未分类') ?> &nbsp;|&nbsp; 💾 <?= htmlspecialchars($hr['file_size']) ?></span>
+                </div>
+                <div class="hot-dl">⬇️ <?= number_format($hr['download_count']) ?> 次</div>
+            </a>
+            <?php $rank++; endwhile; ?>
+        </div>
+        <?php endif; ?>
+    </div>
+    <?php endif; ?>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>📥 极客资源站</h4>
+                <p style="font-size:0.85rem;color:#94a3b8;">专业的软件资源下载平台，提供安全、可靠的资源下载服务。</p>
+            </div>
+            <div class="footer-col">
+                <h4>资源分类</h4>
+                <?php 
+                mysqli_data_seek($categories, 0);
+                $fc = 0;
+                while($fcat = mysqli_fetch_assoc($categories)): if($fc++ >= 6) break; ?>
+                <a href="?page=category&cat=<?= $fcat['slug'] ?>"><?= $fcat['icon'] ?> <?= $fcat['name'] ?></a>
+                <?php endwhile; ?>
+            </div>
+            <div class="footer-col">
+                <h4>快速链接</h4>
+                <a href="?page=home">首页</a>
+                <a href="?page=featured">精选推荐</a>
+                <a href="?admin=1">管理后台</a>
+            </div>
+            <div class="footer-col">
+                <h4>关于本站</h4>
+                <p style="font-size:0.85rem;color:#94a3b8;">本站资源仅供学习交流使用，请支持正版软件。</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © <?= date('Y') ?> 极客资源站 - 基于 PHP + MySQL 构建 | 资源总数: <?= $total_resources ?> | 累计下载: <?= number_format($total_downloads) ?>
+        </div>
+    </footer>
+</body>
+</html>
